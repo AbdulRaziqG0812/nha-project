@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Tender Detail</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #f0f4ff, #e8f0ff);
+      padding: 30px;
+      color: #333;
+    }
+    .form-container {
+      max-width: 1000px;
+      margin: auto;
+      background: #fff;
+      padding: 35px 45px;
+      border-radius: 14px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+    }
+    h2 { text-align: center; margin-bottom: 30px; font-size: 30px; color: #004aad; }
+    h3 { margin: 30px 0 18px; font-size: 20px; color: #007bff; font-weight: 600; }
+    .form-row { display: flex; gap: 20px; margin-bottom: 18px; flex-wrap: wrap; }
+    .form-group { flex: 1; display: flex; flex-direction: column; min-width: 220px; }
+    .form-group label { font-weight: 600; margin-bottom: 6px; font-size: 14px; }
+    .form-group input, .form-group select {
+      padding: 12px 14px; border: 1px solid #ccc; border-radius: 8px;
+      font-size: 14px; background: #fafafa;
+    }
+    .form-actions { text-align: center; margin-top: 25px; }
+    .form-actions button {
+      padding: 12px 35px; border: none;
+      background: linear-gradient(90deg, #007bff, #0056b3);
+      color: white; font-size: 16px; font-weight: bold;
+      border-radius: 30px; cursor: pointer;
+    }
+    .form-actions button:hover { background: #004aad; }
+
+    /* Alerts */
+    .alert { padding: 12px; margin-bottom: 15px; border-radius: 8px; font-size: 14px; font-weight: 500; }
+    .alert-error { background: #f8d7da; color: #721c24; }
+    .alert-success { background: #d4edda; color: #155724; }
+  </style>
+</head>
+<body>
+<form method="post" action="{{ url_for('edit_tender_detail', td_id=td_id) }}">
+  <div class="form-container">
+    <h2>Edit Tender Detail</h2>
+
+    {% if error %}
+      <div class="alert alert-error">{{ error }}</div>
+    {% endif %}
+    {% if success %}
+      <div class="alert alert-success">{{ success }}</div>
+    {% endif %}
+
+    <!-- Tender Type -->
+    <h3>Tender Type</h3>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="tdt_id">Tender Title</label>
+        <select id="tdt_id" name="tdt_id" required>
+          <option value="">-- Select Tender Type --</option>
+          {% for t in tender_types %}
+            <option value="{{ t['title'] }}" {% if tender_detail['title'] == t['title'] %}selected{% endif %}>
+              {{ t['title'] }}
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+
+    <!-- Dates -->
+    <h3>Dates</h3>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="uploading_date">Uploading Date</label>
+        <input type="date" id="uploading_date" name="uploading_date" value="{{ tender_detail.uploding_date }}">
+      </div>
+      <div class="form-group">
+        <label for="closing_date">Closing Date</label>
+        <input type="date" id="closing_date" name="closing_date" value="{{ tender_detail.closing_date }}">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="ppra_uploading_date">PPRA Uploading Date</label>
+        <input type="date" id="ppra_uploading_date" name="ppra_uploading_date" value="{{ tender_detail.PPRA_uploding_date }}">
+      </div>
+      <div class="form-group">
+        <label for="ppra_closing_date">PPRA Closing Date</label>
+        <input type="date" id="ppra_closing_date" name="ppra_closing_date" value="{{ tender_detail.PPRA_closing_date }}">
+      </div>
+    </div>
+
+    <!-- EV PCN -->
+    <h3>EV PCN</h3>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="Ev_pcn_no">EV PCN No</label>
+        <input type="text" id="Ev_pcn_no" name="Ev_pcn_no" value="{{ tender_detail.Ev_pcn_no }}">
+      </div>
+      <div class="form-group">
+        <label for="Ev_pcn_link">EV PCN Link</label>
+        <input type="text" id="Ev_pcn_link" name="Ev_pcn_link" value="{{ tender_detail.Ev_pcn_Link }}">
+      </div>
+    </div>
+
+    <!-- Financial -->
+    <h3>Financial</h3>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="amount">Amount</label>
+        <input type="number" id="amount" name="amount" step="0.01" value="{{ tender_detail.Amount }}">
+      </div>
+    </div>
+
+    <!-- Memo & PR -->
+    <h3>Memo & PR</h3>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="memo_no">Memo No.</label>
+        <input type="text" id="memo_no" name="memo_no" value="{{ tender_detail.Memo_No }}">
+      </div>
+      <div class="form-group">
+        <label for="memo_date">Memo Date</label>
+        <input type="date" id="memo_date" name="memo_date" value="{{ tender_detail.Memo_date }}">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="pr_memo_no">PR Memo No.</label>
+        <input type="text" id="pr_memo_no" name="pr_memo_no" value="{{ tender_detail.PR_Memo_No }}">
+      </div>
+      <div class="form-group">
+        <label for="pr_memo_date">PR Memo Date</label>
+        <input type="date" id="pr_memo_date" name="pr_memo_date" value="{{ tender_detail.PR_Memo_Date }}">
+      </div>
+    </div>
+
+    <!-- Cheque -->
+    <h3>Cheque</h3>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="cheque_no">Cheque No.</label>
+        <input type="text" id="cheque_no" name="cheque_no" value="{{ tender_detail.Cheque_No }}">
+      </div>
+      <div class="form-group">
+        <label for="cheque_date">Cheque Date</label>
+        <input type="date" id="cheque_date" name="cheque_date" value="{{ tender_detail.Cheque_date }}">
+      </div>
+    </div>
+
+    <!-- Submit -->
+    <div class="form-actions">
+      <button type="submit">Update Tender Detail</button>
+    </div>
+  </div>
+</form>
+</body>
+</html>

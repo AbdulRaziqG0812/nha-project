@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tender Detail Form</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #f0f4ff, #e8f0ff);
+      padding: 30px;
+      color: #333;
+    }
+
+    .form-container {
+      max-width: 1000px;
+      margin: auto;
+      background: #fff;
+      padding: 35px 45px;
+      border-radius: 14px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 28px;
+      color: #004aad;
+      font-weight: bold;
+    }
+
+    h3 {
+      margin: 25px 0 18px;
+      font-size: 20px;
+      color: #007bff;
+      font-weight: 600;
+      border-left: 5px solid #007bff;
+      padding-left: 10px;
+      background: #f5f9ff;
+      padding: 8px 12px;
+      border-radius: 6px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 18px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-group label {
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #333;
+      font-size: 14px;
+    }
+
+    .form-group input,
+    .form-group select {
+      padding: 12px 14px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+      background: #fafafa;
+      transition: all 0.25s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: #007bff;
+      background: #fff;
+      outline: none;
+      box-shadow: 0 0 8px rgba(0,123,255,0.25);
+    }
+
+    .form-actions {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    .form-actions button {
+      padding: 12px 35px;
+      border: none;
+      background: linear-gradient(90deg, #007bff, #0056b3);
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .form-actions button:hover {
+      background: linear-gradient(90deg, #0056b3, #004099);
+      transform: scale(1.05);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+    }
+
+    /* ✅ Flash messages styling */
+    .flash {
+      padding: 15px 20px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      text-align: center;
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    .flash.success {
+      background: #d1f7d1;
+      color: #2e7d32;
+      border: 1px solid #81c784;
+    }
+
+    .flash.error {
+      background: #ffd6d6;
+      color: #b71c1c;
+      border: 1px solid #e57373;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 700px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="form-container">
+  <h2><i class="fa-solid fa-file-contract"></i> Tender Detail Form</h2>
+
+  <!-- ✅ Flash messages -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="flash {{ category }}">
+          <i class="fa-solid {% if category=='success' %}fa-circle-check{% else %}fa-circle-xmark{% endif %}"></i>
+          {{ message }}
+        </div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <form method="post" action="/tender_detail_form">
+
+    <!-- Basic Info -->
+    <h3>Basic Information</h3>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="title">Tender Title</label>
+        <select id="title" name="title" required>
+          <option value="">-- Select Tender Title --</option>
+          {% for tender in tender_types %}
+            <option value="{{ tender.title }}">{{ tender.title }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+
+    <!-- Dates -->
+    <h3>Dates</h3>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="uploding_date">Uploading Date</label>
+        <input type="date" id="uploding_date" name="uploding_date">
+      </div>
+      <div class="form-group">
+        <label for="closing_date">Closing Date</label>
+        <input type="date" id="closing_date" name="closing_date">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="PPRA_uploding_date">PPRA Uploading Date</label>
+        <input type="date" id="PPRA_uploding_date" name="PPRA_uploding_date">
+      </div>
+      <div class="form-group">
+        <label for="PPRA_closing_date">PPRA Closing Date</label>
+        <input type="date" id="PPRA_closing_date" name="PPRA_closing_date">
+      </div>
+    </div>
+
+    <!-- EV PCN -->
+    <h3>Ev PCN Oblig Details</h3>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="Ev_pcn_no">Ev Pcn oblig No</label>
+        <input type="text" id="Ev_pcn_no" name="Ev_pcn_no" placeholder="Enter Ev Pcn oblig No">
+      </div>
+      <div class="form-group">
+        <label for="Ev_pcn_Link">Ev Pcn oblig Link</label>
+        <input type="text" id="Ev_pcn_Link" name="Ev_pcn_Link" placeholder="Enter Ev Pcn oblig Link">
+      </div>
+    </div>
+
+    <!-- Amount -->
+    <h3>Financial</h3>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="Amount">Amount</label>
+        <input type="number" step="0.01" id="Amount" name="Amount" placeholder="Enter Amount">
+      </div>
+    </div>
+
+    <!-- Memo & PR -->
+    <h3>Memo & PR Details</h3>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="Memo_No">Memo No</label>
+        <input type="text" id="Memo_No" name="Memo_No" placeholder="Enter Memo No">
+      </div>
+      <div class="form-group">
+        <label for="Memo_date">Memo Date</label>
+        <input type="date" id="Memo_date" name="Memo_date">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="PR_Memo_No">PR Memo No</label>
+        <input type="text" id="PR_Memo_No" name="PR_Memo_No" placeholder="Enter PR Memo No">
+      </div>
+      <div class="form-group">
+        <label for="PR_Memo_Date">PR Memo Date</label>
+        <input type="date" id="PR_Memo_Date" name="PR_Memo_Date">
+      </div>
+    </div>
+
+    <!-- Cheque -->
+    <h3>Cheque Details</h3>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="Cheque_No">Cheque No</label>
+        <input type="text" id="Cheque_No" name="Cheque_No" placeholder="Enter Cheque No">
+      </div>
+      <div class="form-group">
+        <label for="Cheque_date">Cheque Date</label>
+        <input type="date" id="Cheque_date" name="Cheque_date">
+      </div>
+    </div>
+
+    <!-- Buttons -->
+    <div class="form-actions">
+      <button type="submit"><i class="fa-solid fa-paper-plane"></i> Submit Tender Detail</button>
+    </div>
+  </form>
+</div>
+
+</body>
+</html>

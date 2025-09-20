@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Tender Detail</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8f9fa;
+      padding: 20px;
+      color: #000;
+    }
+
+    .detail-container {
+      max-width: 900px;
+      margin: auto;
+      background: #fff;
+      padding: 20px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 22px;
+    }
+
+    /* ✅ Amna Samna (Grid Style) */
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 200px auto 200px auto;
+      align-items: center;
+    }
+
+    .detail-label {
+      font-weight: bold;
+      padding: 6px 8px;
+      border-radius: 3px;
+    }
+
+    .detail-value {
+      padding: 6px 8px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .btns {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .btns a {
+      display: inline-block;
+      margin: 0 10px;
+      padding: 8px 15px;
+      background: #007bff;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 3px;
+      font-size: 14px;
+    }
+
+    .btns a:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="detail-container">
+    <h2>Tender Detail</h2>
+
+    <div class="detail-grid">
+      <div class="detail-label">Tender ID:</div>
+      <div class="detail-value">{{ tender.td_id }}</div>
+
+      <div class="detail-label">Title:</div>
+      <div class="detail-value">{{ tender.title }}</div>
+
+      <div class="detail-label">Uploading Date:</div>
+      <div class="detail-value">{{ tender.uploding_date }}</div>
+
+      <div class="detail-label">Closing Date:</div>
+      <div class="detail-value">{{ tender.closing_date }}</div>
+
+      <div class="detail-label">PPRA Uploading Date:</div>
+      <div class="detail-value">{{ tender.PPRA_uploding_date }}</div>
+
+      <div class="detail-label">PPRA Closing Date:</div>
+      <div class="detail-value">{{ tender.PPRA_closing_date }}</div>
+
+      <div class="detail-label">Ev Pcn No:</div>
+      <div class="detail-value">{{ tender.Ev_pcn_no }}</div>
+
+      <div class="detail-label">Ev Pcn Link:</div>
+      <div class="detail-value">{{ tender.Ev_pcn_Link }}</div>
+
+      <div class="detail-label">Amount:</div>
+      <div class="detail-value">{{ tender.Amount }}</div>
+
+      <div class="detail-label">Memo No:</div>
+      <div class="detail-value">{{ tender.Memo_No }}</div>
+
+      <div class="detail-label">Memo Date:</div>
+      <div class="detail-value">{{ tender.Memo_date }}</div>
+
+      <div class="detail-label">PR Memo No:</div>
+      <div class="detail-value">{{ tender.PR_Memo_No }}</div>
+
+      <div class="detail-label">PR Memo Date:</div>
+      <div class="detail-value">{{ tender.PR_Memo_Date }}</div>
+
+      <div class="detail-label">Cheque No:</div>
+      <div class="detail-value">{{ tender.Cheque_No }}</div>
+
+      <div class="detail-label">Cheque Date:</div>
+      <div class="detail-value">{{ tender.Cheque_date }}</div>
+    </div>
+
+    <div class="btns">
+      <a href="{{ url_for('TBL_Tender_Detail_List') }}">⬅ Back to List</a>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tender Records - Home</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #f8fbff, #e0f2ff);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      position: relative; /* 👈 logout ko position karne ke liye */
+    }
+
+    .logout-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+    }
+
+    .logout-btn a {
+      display: inline-block;
+      padding: 8px 15px;
+      border-radius: 6px;
+      background: #d9534f;
+      color: #fff;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .logout-btn a:hover {
+      background: #c9302c;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 600px;
+      background: #fff;
+      padding: 40px 30px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 32px;
+      margin-bottom: 10px;
+      color: #2c3e50;
+    }
+
+    p {
+      font-size: 16px;
+      margin-bottom: 30px;
+      color: #555;
+    }
+
+    .buttons {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .button {
+      display: inline-block;
+      width: 70%;
+      max-width: 300px;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      color: white;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+
+    .blue { background: linear-gradient(135deg, #3498db, #2980b9); }
+    .orange { background: linear-gradient(135deg, #f39c12, #e67e22); }
+    .green { background: linear-gradient(135deg, #2ecc71, #27ae60); }
+    .purple { background: linear-gradient(135deg, #9b59b6, #8e44ad); }
+
+    .button:hover {
+      opacity: 0.9;
+      transform: scale(1.03);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="logout-btn">
+   <a href="{{ url_for('loginpage') }}">
+      <i class="fa-solid fa-right-from-bracket"></i> Logout
+   </a>
+  </div>  
+
+  <div class="container">
+    <h1>📋 Tender Records</h1>
+    <p>Select a section to continue</p>
+    <div class="buttons">
+      <a href="/regionsform_list" class="button orange">Regions List</a>
+      <a href="/sectionform_list" class="button purple">Section List</a>
+      <a href="/tbl_tender_d_type_list" class="button blue">TBL Tender D Type List</a>
+      <a href="/tenderform_list" class="button blue">Tender Form List</a>
+    </div>
+  </div>
+</body>
+</html>
